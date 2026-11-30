@@ -23,7 +23,8 @@ class User(db.Model):
     username = db.Column(db.String(50), unique=True, nullable=False)
     password = db.Column(db.String(50), nullable=False)
     bio = db.Column(db.String(300))
-    insights = db.relationship("Insight", backref="author")
+    insights = db.relationship(
+        "Insight", backref="author", order_by="Insight.date.desc()")
 
 
 class Insight(db.Model):
