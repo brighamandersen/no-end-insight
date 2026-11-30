@@ -3,7 +3,7 @@
     <div class="insight-view">
       <div class="d-flex align-items-start">
         <h4 class="card-title flex-grow-1">{{ insight.title }}</h4>
-        {% if insight.author_id == auth_user.id %}
+        {% if insight.author_id == auth_user.id and own_profile %}
         <button
           type="button"
           class="icon-button edit-insight-button ms-3"
@@ -37,23 +37,41 @@
         </footer>
       </blockquote>
     </div>
-    {% if insight.author_id == auth_user.id %}
+    {% if insight.author_id == auth_user.id and own_profile %}
     <form
       class="edit-insight-form"
       action="{{ url_for('api_update_insight', insight_id=insight.id) }}"
       method="POST"
       hidden
     >
-      <input
-        type="text"
-        class="card-input text-white rounded p-2 mb-2"
-        name="insight-title"
-        value="{{ insight.title }}"
-        aria-label="Title"
-        required
-      />
+      <div class="d-flex align-items-start mb-2">
+        <input
+          type="text"
+          class="card-input text-white rounded p-2 flex-grow-1"
+          name="insight-title"
+          value="{{ insight.title }}"
+          aria-label="Title"
+          required
+        />
+        <button
+          type="submit"
+          class="icon-button ms-3"
+          title="Save insight"
+          aria-label="Save insight"
+        >
+          <i class="bi bi-check-lg" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="icon-button cancel-edit-button ms-3"
+          title="Cancel editing"
+          aria-label="Cancel editing"
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
       <textarea
-        class="card-input text-white rounded p-2 mb-2"
+        class="card-input text-white rounded p-2"
         name="insight-body"
         rows="5"
         aria-label="Body"
@@ -61,15 +79,6 @@
       >
 {{ insight.body }}</textarea
       >
-      <div class="d-flex justify-content-end">
-        <button
-          type="button"
-          class="btn btn-outline-light cancel-edit-button me-2"
-        >
-          Cancel
-        </button>
-        <button type="submit" class="btn btn-warning">Save</button>
-      </div>
     </form>
     {% endif %}
   </div>
