@@ -3,8 +3,11 @@ from flask import Flask, session, flash, render_template, request, abort, url_fo
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 from dotenv import load_dotenv
+from werkzeug.security import generate_password_hash, check_password_hash
 
 load_dotenv()
+
+PASSWORD_HASH_METHOD = 'pbkdf2:sha256:600000'
 
 app = Flask(__name__)
 
@@ -21,7 +24,7 @@ db = SQLAlchemy(app)
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     username = db.Column(db.String(50), unique=True, nullable=False)
-    password = db.Column(db.String(50), nullable=False)
+    password = db.Column(db.String(255), nullable=False)  # Stores a hash
     bio = db.Column(db.String(300))
     insights = db.relationship(
         "Insight", backref="author", order_by="Insight.date.desc()")
@@ -40,6 +43,10 @@ with app.app_context():
     db.create_all()
 
 # Utils
+
+def hash_password(password):
+    return generate_password_hash(password, method=PASSWORD_HASH_METHOD)
+
 
 def get_auth_user_from_session():
     user_id = session.get('user_id')
@@ -121,10 +128,9 @@ def api_login():
     username = request.form['username']
     password = request.form['password']
 
-    matching_user = User.query.filter_by(
-        username=username, password=password).first()
+    matching_user = User.query.filter_by(username=username).first()
 
-    if matching_user:
+    if matching_user and check_password_hash(matching_user.password, password):
         session['user_id'] = matching_user.id
     else:
         flash('Invalid username or password. Try again.', 'error')
@@ -153,7 +159,7 @@ def api_register():
         flash('Password too short.', 'error')
         return redirect(url_for("register"))
 
-    user = User(username=username, password=password)
+    user = User(username=username, password=hash_password(password))
     db.session.add(user)
     db.session.commit()
 
