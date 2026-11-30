@@ -27,24 +27,7 @@
               >
                 <i class="bi bi-pencil-fill" aria-hidden="true"></i>
               </button>
-              {% if view_user.bio %}
-              <form
-                class="ms-3"
-                action="{{ url_for('api_update_bio') }}"
-                method="POST"
-              >
-                <input type="hidden" name="bio" value="" />
-                <button
-                  type="button"
-                  id="clear-bio-button"
-                  class="icon-button"
-                  title="Clear bio"
-                  aria-label="Clear bio"
-                >
-                  <i class="bi bi-trash-fill" aria-hidden="true"></i>
-                </button>
-              </form>
-              {% endif %} {% endif %}
+              {% endif %}
             </div>
           </div>
           {% if own_profile %}
