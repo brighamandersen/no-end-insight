@@ -9,9 +9,8 @@ document.querySelectorAll(".insight-card").forEach(function (card) {
   }
 
   card
-    .querySelector(".edit-insight-link")
-    ?.addEventListener("click", function (event) {
-      event.preventDefault(); // Prevent the default link behavior
+    .querySelector(".edit-insight-button")
+    ?.addEventListener("click", function () {
       setEditing(true);
     });
 
@@ -23,12 +22,10 @@ document.querySelectorAll(".insight-card").forEach(function (card) {
     });
 });
 
-document.querySelectorAll(".delete-insight-link").forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault(); // Prevent the default link behavior
-
+document.querySelectorAll(".delete-insight-button").forEach(function (button) {
+  button.addEventListener("click", function () {
     if (confirm("Delete this insight? This can't be undone.")) {
-      link.closest("form").submit();
+      button.closest("form").submit();
     }
   });
 });

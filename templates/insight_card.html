@@ -4,27 +4,27 @@
       <div class="d-flex align-items-start">
         <h4 class="card-title flex-grow-1">{{ insight.title }}</h4>
         {% if insight.author_id == auth_user.id %}
-        <a
-          class="icon-link edit-insight-link ms-3"
-          href="#"
-          title="Edit"
-          aria-label="Edit"
+        <button
+          type="button"
+          class="icon-button edit-insight-button ms-3"
+          title="Edit insight"
+          aria-label="Edit insight"
         >
           <i class="bi bi-pencil" aria-hidden="true"></i>
-        </a>
+        </button>
         <form
           class="delete-insight-form ms-3"
           action="{{ url_for('api_delete_insight', insight_id=insight.id) }}"
           method="POST"
         >
-          <a
-            class="icon-link delete-insight-link"
-            href="#"
-            title="Delete"
-            aria-label="Delete"
+          <button
+            type="button"
+            class="icon-button delete-insight-button"
+            title="Delete insight"
+            aria-label="Delete insight"
           >
             <i class="bi bi-trash" aria-hidden="true"></i>
-          </a>
+          </button>
         </form>
         {% endif %}
       </div>

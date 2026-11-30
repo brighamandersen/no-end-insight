@@ -34,6 +34,18 @@ a:hover {
   color: var(--link-hover-color);
 }
 
+/* Buttons that show only an icon, colored like links */
+.icon-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--bs-warning);
+}
+
+.icon-button:hover {
+  color: var(--link-hover-color);
+}
+
 nav {
   min-height: var(
     --navbar-footer-height

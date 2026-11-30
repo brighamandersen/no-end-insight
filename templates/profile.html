@@ -30,7 +30,15 @@
           <div class="card-body d-flex">
             <div class="flex-grow-1">{{ view_user.bio }}</div>
             {% if own_profile %}
-            <a id="edit-bio-link" class="icon-link ms-auto" href="#">Edit bio</a>
+            <button
+              type="button"
+              id="edit-bio-button"
+              class="icon-button align-self-start ms-auto"
+              title="Edit bio"
+              aria-label="Edit bio"
+            >
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+            </button>
             {% endif %}
             <!-- Hidden field to store the bio input value -->
             <input type="hidden" id="bio-input" name="bio" />

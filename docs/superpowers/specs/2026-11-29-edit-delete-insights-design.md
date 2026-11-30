@@ -30,7 +30,7 @@ Editing inside the card replaced the prompts after trying them.
 
 - **Card:** move the insight card into one template shared by the feed and
   profile pages. It shows Edit and Delete only when you are the author.
-  The controls are pencil and trash icons with "Edit" and "Delete" tooltips and
+  The controls are pencil and trash icons with "Edit insight" and "Delete insight" tooltips and
   accessible labels.
 - **Edit:** the pencil swaps the card's contents for a title field, a body text
   box, Save and Cancel. Cancel restores the original values. Both fields are

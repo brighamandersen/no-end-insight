@@ -1,8 +1,6 @@
 document
-  .getElementById("edit-bio-link")
-  ?.addEventListener("click", function (event) {
-    event.preventDefault(); // Prevent the default link behavior
-
+  .getElementById("edit-bio-button")
+  ?.addEventListener("click", function () {
     const newBio = prompt("Change your bio here");
 
     if (newBio) {
