@@ -41,18 +41,7 @@
     <section class="pt-2">
       <h3 class="dark-text">Insights</h3>
       {% if view_user.insights %} {% for insight in view_user.insights %}
-      <div class="card bg-dark my-4">
-        <div class="card-body">
-          <h4 class="card-title">{{ insight.title }}</h4>
-          <blockquote class="blockquote mb-0">
-            <p class="dark-text">{{ insight.body }}</p>
-            <footer class="blockquote-footer pt-3">
-              <a href="{{ url_for('profile',username=insight.author.username) }}">{{ insight.author.username }}</a>,
-              {{ insight.date.strftime("%m-%d-%y") }}
-            </footer>
-          </blockquote>
-        </div>
-      </div>
+      {% include "insight_card.html" %}
       {% endfor %} {% else %}
       <p class="text-muted my-4">
         No insights available.
@@ -64,4 +53,5 @@
 </main>
 {% endblock %} {% block scripts %}
 <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+<script src="{{ url_for('static', filename='js/insight.js') }}"></script>
 {% endblock %}

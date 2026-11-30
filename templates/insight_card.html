@@ -1,0 +1,71 @@
+<div class="card bg-dark my-4 insight-card">
+  <div class="card-body">
+    <div class="insight-view">
+      <div class="d-flex align-items-start">
+        <h4 class="card-title flex-grow-1">{{ insight.title }}</h4>
+        {% if insight.author_id == auth_user.id %}
+        <a
+          class="icon-link edit-insight-link ms-3"
+          href="#"
+          title="Edit"
+          aria-label="Edit"
+        >
+          <i class="bi bi-pencil" aria-hidden="true"></i>
+        </a>
+        <form
+          class="delete-insight-form ms-3"
+          action="{{ url_for('api_delete_insight', insight_id=insight.id) }}"
+          method="POST"
+        >
+          <a
+            class="icon-link delete-insight-link"
+            href="#"
+            title="Delete"
+            aria-label="Delete"
+          >
+            <i class="bi bi-trash" aria-hidden="true"></i>
+          </a>
+        </form>
+        {% endif %}
+      </div>
+      <blockquote class="blockquote mb-0">
+        <p class="dark-text">{{ insight.body }}</p>
+        <footer class="blockquote-footer pt-3">
+          <a href="{{ url_for('profile',username=insight.author.username) }}"
+            >{{ insight.author.username }}</a
+          >, {{ insight.date.strftime("%m-%d-%y") }}
+        </footer>
+      </blockquote>
+    </div>
+    {% if insight.author_id == auth_user.id %}
+    <form
+      class="edit-insight-form"
+      action="{{ url_for('api_update_insight', insight_id=insight.id) }}"
+      method="POST"
+      hidden
+    >
+      <input
+        type="text"
+        class="card-input text-white rounded p-2 mb-2"
+        name="insight-title"
+        value="{{ insight.title }}"
+        aria-label="Title"
+        required
+      />
+      <textarea
+        class="card-input text-white rounded p-2 mb-2"
+        name="insight-body"
+        rows="5"
+        aria-label="Body"
+        required
+      >{{ insight.body }}</textarea>
+      <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-outline-light cancel-edit-button me-2">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-warning">Save</button>
+      </div>
+    </form>
+    {% endif %}
+  </div>
+</div>

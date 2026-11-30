@@ -4,6 +4,8 @@
   --dark-text-color: #9b9797; /* Darker version */
   /* Yellow is --bs-warning bootstrap warning color */
   --link-hover-color: #ffda6a; /* Lighter version of yellow */
+  --card-input-bg-color: #3b4248;
+  --page-bg-color: black;
   --navbar-footer-height: 70px;
   color-scheme: dark; /* Makes scrollbar dark */
 }
@@ -11,7 +13,7 @@
 html,
 body {
   font-family: 'Nunito', Helvetica, sans-serif;
-  background: black;
+  background: var(--page-bg-color);
   color: var(--light-text-color);
   height: 100%;
   margin: 0;
@@ -73,7 +75,7 @@ nav {
 }
 
 .card-input {
-  background-color: #414141;
+  background-color: var(--card-input-bg-color);
 }
 
 .home-lightbulb-pic {

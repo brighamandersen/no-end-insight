@@ -10,13 +10,13 @@ app = Flask(__name__)
 
 app.secret_key = os.environ.get('SECRET_KEY')
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + \
     os.path.join(os.path.abspath(os.path.dirname(__file__)), 'app.db')
 
 db = SQLAlchemy(app)
 
 # Models
-
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True, nullable=False)
@@ -35,7 +35,6 @@ class Insight(db.Model):
 
 # Utils
 
-
 def get_auth_user_from_session():
     user_id = session.get('user_id')
 
@@ -44,8 +43,21 @@ def get_auth_user_from_session():
 
     return User.query.get(user_id)
 
-# Routes
 
+def get_own_insight_or_abort(insight_id):
+    auth_user = get_auth_user_from_session()
+    # Give a 401 unauthorized error if not signed in
+    if not auth_user:
+        abort(401)
+
+    insight = Insight.query.get_or_404(insight_id)
+    # Give a 403 forbidden error if it's someone else's insight
+    if insight.author_id != auth_user.id:
+        abort(403)
+
+    return insight
+
+# Routes
 
 @app.route("/")
 def index():
@@ -185,6 +197,37 @@ def api_update_bio():
 
     # Refresh profile page
     return redirect(url_for("profile"))
+
+
+@app.route("/api/update-insight/<int:insight_id>", methods=['POST'])
+def api_update_insight(insight_id):
+    insight = get_own_insight_or_abort(insight_id)
+
+    title = request.form["insight-title"]
+    body = request.form["insight-body"]
+
+    if title and body:
+        insight.title = title
+        insight.body = body
+        db.session.commit()
+        flash('Insight updated successfully', 'success')
+    else:
+        flash('Invalid insight data', 'error')
+
+    # Go back to the page they came from
+    return redirect(request.referrer or url_for("index"))
+
+
+@app.route("/api/delete-insight/<int:insight_id>", methods=['POST'])
+def api_delete_insight(insight_id):
+    insight = get_own_insight_or_abort(insight_id)
+
+    db.session.delete(insight)
+    db.session.commit()
+    flash('Insight deleted successfully', 'success')
+
+    # Go back to the page they came from
+    return redirect(request.referrer or url_for("index"))
 
 
 if __name__ == "__main__":
