@@ -61,7 +61,6 @@ nav {
 }
 
 .active {
-  border-bottom-width: 2;
   border-bottom: 3px solid var(--bs-warning);
 }
 
@@ -75,7 +74,6 @@ nav {
 
 /* Partially override 'btn-warning' Bootstrap */
 .btn-warning {
-  letter-spacing: 1px;
   font-size: large;
   font-weight: bold;
   letter-spacing: 2px;
