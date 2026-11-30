@@ -1,5 +1,14 @@
 import os
-from flask import Flask, session, flash, render_template, request, abort, url_for, redirect
+from flask import (
+    Flask,
+    session,
+    flash,
+    render_template,
+    request,
+    abort,
+    url_for,
+    redirect,
+)
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 from dotenv import load_dotenv
@@ -7,19 +16,21 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 load_dotenv()
 
-PASSWORD_HASH_METHOD = 'pbkdf2:sha256:600000'
+PASSWORD_HASH_METHOD = "pbkdf2:sha256:600000"
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get('SECRET_KEY')
+app.secret_key = os.environ.get("SECRET_KEY")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + \
-    os.path.join(os.path.abspath(os.path.dirname(__file__)), 'app.db')
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(
+    os.path.abspath(os.path.dirname(__file__)), "app.db"
+)
 
 db = SQLAlchemy(app)
 
 # Models
+
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True, nullable=False)
@@ -27,7 +38,8 @@ class User(db.Model):
     password = db.Column(db.String(255), nullable=False)  # Stores a hash
     bio = db.Column(db.String(300))
     insights = db.relationship(
-        "Insight", backref="author", order_by="Insight.date.desc()")
+        "Insight", backref="author", order_by="Insight.date.desc()"
+    )
 
 
 class Insight(db.Model):
@@ -44,12 +56,13 @@ with app.app_context():
 
 # Utils
 
+
 def hash_password(password):
     return generate_password_hash(password, method=PASSWORD_HASH_METHOD)
 
 
 def get_auth_user_from_session():
-    user_id = session.get('user_id')
+    user_id = session.get("user_id")
 
     if not user_id:
         return None
@@ -70,7 +83,9 @@ def get_own_insight_or_abort(insight_id):
 
     return insight
 
+
 # Routes
+
 
 @app.route("/")
 def index():
@@ -108,7 +123,12 @@ def profile(username=None):
             abort(404)
     own_profile = auth_user.id == view_user.id
 
-    return render_template("profile.html", auth_user=auth_user, view_user=view_user, own_profile=own_profile)
+    return render_template(
+        "profile.html",
+        auth_user=auth_user,
+        view_user=view_user,
+        own_profile=own_profile,
+    )
 
 
 @app.route("/post")
@@ -123,40 +143,41 @@ def post():
 
 # Backend-only POST API Endpoints
 
-@app.route("/api/login", methods=['POST'])
+
+@app.route("/api/login", methods=["POST"])
 def api_login():
-    username = request.form['username']
-    password = request.form['password']
+    username = request.form["username"]
+    password = request.form["password"]
 
     matching_user = User.query.filter_by(username=username).first()
 
     if matching_user and check_password_hash(matching_user.password, password):
-        session['user_id'] = matching_user.id
+        session["user_id"] = matching_user.id
     else:
-        flash('Invalid username or password. Try again.', 'error')
-    return redirect(url_for('index'))
+        flash("Invalid username or password. Try again.", "error")
+    return redirect(url_for("index"))
 
 
-@app.route("/api/register", methods=['POST'])
+@app.route("/api/register", methods=["POST"])
 def api_register():
-    username = request.form['username']
-    password = request.form['password']
-    confirm_password = request.form['passwordConfirm']
+    username = request.form["username"]
+    password = request.form["password"]
+    confirm_password = request.form["passwordConfirm"]
 
     # Check if user already exists
     user_found = User.query.filter_by(username=username).first()
     if user_found:
-        flash(f'The username {username} is already taken.', 'error')
+        flash(f"The username {username} is already taken.", "error")
         return redirect(url_for("register"))
 
     # Check if passwords don't match
     if password != confirm_password:
-        flash('Passwords do not match.', 'error')
+        flash("Passwords do not match.", "error")
         return redirect(url_for("register"))
 
     # Check if password is too short
     if len(password) < 5:
-        flash('Password too short.', 'error')
+        flash("Password too short.", "error")
         return redirect(url_for("register"))
 
     user = User(username=username, password=hash_password(password))
@@ -168,11 +189,11 @@ def api_register():
 
 @app.route("/api/logout")
 def api_logout():
-    session['user_id'] = None  # Nullify user's session id
-    return redirect(url_for('index'))
+    session["user_id"] = None  # Nullify user's session id
+    return redirect(url_for("index"))
 
 
-@app.route("/api/post", methods=['POST'])
+@app.route("/api/post", methods=["POST"])
 def api_post():
     auth_user = get_auth_user_from_session()
     # Give a 401 unauthorized error if not signed in
@@ -191,27 +212,27 @@ def api_post():
     return redirect(url_for("index"))
 
 
-@app.route("/api/update-bio", methods=['POST'])
+@app.route("/api/update-bio", methods=["POST"])
 def api_update_bio():
     auth_user = get_auth_user_from_session()
     # Give a 401 unauthorized error if not signed in
     if not auth_user:
         abort(401)
 
-    new_bio = request.form.get('bio')
+    new_bio = request.form.get("bio")
 
     if new_bio:
         auth_user.bio = new_bio
         db.session.commit()
-        flash('Bio updated successfully', 'success')
+        flash("Bio updated successfully", "success")
     else:
-        flash('Invalid bio data', 'error')
+        flash("Invalid bio data", "error")
 
     # Refresh profile page
     return redirect(url_for("profile"))
 
 
-@app.route("/api/update-insight/<int:insight_id>", methods=['POST'])
+@app.route("/api/update-insight/<int:insight_id>", methods=["POST"])
 def api_update_insight(insight_id):
     insight = get_own_insight_or_abort(insight_id)
 
@@ -222,21 +243,21 @@ def api_update_insight(insight_id):
         insight.title = title
         insight.body = body
         db.session.commit()
-        flash('Insight updated successfully', 'success')
+        flash("Insight updated successfully", "success")
     else:
-        flash('Invalid insight data', 'error')
+        flash("Invalid insight data", "error")
 
     # Go back to the page they came from
     return redirect(request.referrer or url_for("index"))
 
 
-@app.route("/api/delete-insight/<int:insight_id>", methods=['POST'])
+@app.route("/api/delete-insight/<int:insight_id>", methods=["POST"])
 def api_delete_insight(insight_id):
     insight = get_own_insight_or_abort(insight_id)
 
     db.session.delete(insight)
     db.session.commit()
-    flash('Insight deleted successfully', 'success')
+    flash("Insight deleted successfully", "success")
 
     # Go back to the page they came from
     return redirect(request.referrer or url_for("index"))

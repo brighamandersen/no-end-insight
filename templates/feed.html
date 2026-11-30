@@ -2,9 +2,7 @@
 <main class="content col-sm-12 col-md-8 mx-auto">
   <h1>My Feed</h1>
   <section class="pt-2">
-    {% for insight in insights %}
-    {% include "insight_card.html" %}
-    {% endfor %}
+    {% for insight in insights %} {% include "insight_card.html" %} {% endfor %}
   </section>
 </main>
 {% endblock %} {% block scripts %}

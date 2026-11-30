@@ -9,7 +9,11 @@
     <section>
       <h3 class="dark-text">Bio</h3>
       <div class="card bg-dark my-4">
-        <form id="bio-form" action="{{ url_for('api_update_bio') }}" method="POST">
+        <form
+          id="bio-form"
+          action="{{ url_for('api_update_bio') }}"
+          method="POST"
+        >
           <div class="card-body d-flex">
             <div class="flex-grow-1">{{ view_user.bio }}</div>
             {% if own_profile %}
@@ -31,9 +35,8 @@
     </section>
     <section class="pt-2">
       <h3 class="dark-text">Insights</h3>
-      {% if view_user.insights %} {% for insight in view_user.insights %}
-      {% include "insight_card.html" %}
-      {% endfor %} {% else %}
+      {% if view_user.insights %} {% for insight in view_user.insights %} {%
+      include "insight_card.html" %} {% endfor %} {% else %}
       <p class="text-muted my-4">
         No insights available.
         <a href="{{ url_for('post') }}">Post about one!</a>

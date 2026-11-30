@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -36,7 +36,7 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='styles.css') }}"
     />
-    {% block page_css %} {% endblock %}
+    {% block page_css %}{% endblock %}
     <title>No End Insight</title>
   </head>
   <body>
@@ -69,15 +69,24 @@
         >
           <div class="navbar-nav navbar-right">
             {% if auth_user %}
-            <a class="nav-link px-1 mx-2 {{ 'active' if request.endpoint == 'index' }}" href="{{ url_for('index') }}">
+            <a
+              class="nav-link px-1 mx-2 {{ 'active' if request.endpoint == 'index' }}"
+              href="{{ url_for('index') }}"
+            >
               <i class="bi bi-house me-1"></i>
               <span>Feed</span>
             </a>
-            <a class="nav-link px-1 mx-2 {{ 'active' if request.endpoint == 'post' }}" href="{{ url_for('post') }}">
+            <a
+              class="nav-link px-1 mx-2 {{ 'active' if request.endpoint == 'post' }}"
+              href="{{ url_for('post') }}"
+            >
               <i class="bi bi-plus me-1"></i>
               <span>Post</span>
             </a>
-            <a class="nav-link px-1 mx-2 {{ 'active' if own_profile }}" href="{{ url_for('profile') }}">
+            <a
+              class="nav-link px-1 mx-2 {{ 'active' if own_profile }}"
+              href="{{ url_for('profile') }}"
+            >
               <i class="bi bi-person me-1"></i>
               <span>{{ auth_user.username }}</span>
             </a>
@@ -105,9 +114,8 @@
             class="btn btn-outline-light float-right"
             href="https://github.com/brighambandersen/flask-no-end-insight"
             target="_blank"
+            >See Source Code</a
           >
-            See Source Code
-          </a>
         </div>
       </div>
     </div>
@@ -130,6 +138,6 @@
       {% endfor %}
     </div>
     <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
-    {% block scripts %} {% endblock %}
+    {% block scripts %}{% endblock %}
   </body>
 </html>
