@@ -61,7 +61,6 @@ nav {
 }
 
 .active {
-  font-weight: bold;
   border-bottom-width: 2;
   border-bottom: 3px solid var(--bs-warning);
 }
