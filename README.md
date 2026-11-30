@@ -43,17 +43,15 @@ Deactivate virtual environment
 deactivate
 ```
 
-Update requirements.txt with currently installed dependencies
-
-```
-pip freeze > requirements.txt
-```
-
 Install dependencies listed in requirements.txt
 
 ```
 pip install -r requirements.txt
 ```
+
+### Formatting
+
+We use Black for Python and Prettier for HTML, CSS, and JavaScript. For the best developer experience, install the [Black Formatter](https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter) and [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) VS Code extensions and set them as your default formatters for those languages.
 
 ### Usage locally
 
