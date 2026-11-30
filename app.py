@@ -1,5 +1,5 @@
 import os
-from flask import Flask, session, flash, get_flashed_messages, render_template, request, abort, url_for, redirect
+from flask import Flask, session, flash, render_template, request, abort, url_for, redirect
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 from dotenv import load_dotenv
@@ -57,14 +57,12 @@ def index():
         return render_template("feed.html", auth_user=auth_user, insights=all_insights)
 
     # Otherwise show login
-    messages = get_flashed_messages()
-    return render_template("login.html", auth_user=auth_user, messages=messages)
+    return render_template("login.html")
 
 
 @app.route("/register")
 def register():
-    messages = get_flashed_messages()
-    return render_template("register.html", messages=messages)
+    return render_template("register.html")
 
 
 @app.route("/profile")

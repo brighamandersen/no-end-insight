@@ -94,6 +94,25 @@
         </div>
       </div>
     </div>
+    <!-- Toast notifications for flashed messages -->
+    <div class="position-fixed bottom-0 end-0 p-3">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div
+        class="toast d-flex align-items-center text-white border-0 {{ 'bg-danger' if category == 'error' else 'bg-success' }}"
+        role="{{ 'alert' if category == 'error' else 'status' }}"
+        aria-atomic="true"
+      >
+        <div class="toast-body">{{ message }}</div>
+        <button
+          type="button"
+          class="btn-close btn-close-white ms-auto me-2"
+          data-bs-dismiss="toast"
+          aria-label="Close"
+        ></button>
+      </div>
+      {% endfor %}
+    </div>
+    <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
     {% block scripts %} {% endblock %}
   </body>
 </html>
