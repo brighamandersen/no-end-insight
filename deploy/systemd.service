@@ -6,7 +6,7 @@ After=network.target
 User=brig
 Group=brig
 WorkingDirectory=/home/brig/dev/no-end-insight
-ExecStart=/home/brig/dev/no-end-insight/.venv/bin/python3 -m gunicorn -w 1 --bind 0.0.0.0:3005 wsgi:app
+ExecStart=/home/brig/dev/no-end-insight/.venv/bin/python3 -m gunicorn -w 1 --bind 127.0.0.1:3005 wsgi:app
 Restart=always
 RestartSec=5
 
