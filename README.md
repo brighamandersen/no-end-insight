@@ -68,5 +68,4 @@ cd path/to/repo
 
 ### TODO
 
-- [ ] Put auth behind middleware for better reuse and separation of concerns
 - [ ] Switch from SQLite to PostgreSQL so it can better handle multiple concurrent users

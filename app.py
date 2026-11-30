@@ -70,11 +70,16 @@ def get_auth_user_from_session():
     return User.query.get(user_id)
 
 
-def get_own_insight_or_abort(insight_id):
+def require_auth_user():
+    """Return the signed-in user, or give a 401 unauthorized error."""
     auth_user = get_auth_user_from_session()
-    # Give a 401 unauthorized error if not signed in
     if not auth_user:
         abort(401)
+    return auth_user
+
+
+def get_own_insight_or_abort(insight_id):
+    auth_user = require_auth_user()
 
     insight = Insight.query.get_or_404(insight_id)
     # Give a 403 forbidden error if it's someone else's insight
@@ -108,10 +113,7 @@ def register():
 @app.route("/profile")
 @app.route("/profile/<string:username>")
 def profile(username=None):
-    auth_user = get_auth_user_from_session()
-    # Give a 401 unauthorized error if not signed in
-    if not auth_user:
-        abort(401)
+    auth_user = require_auth_user()
 
     # Attempt to access specific profile if username provided (otherwise it'll go to the logged in user's profile)
     view_user = auth_user
@@ -133,10 +135,7 @@ def profile(username=None):
 
 @app.route("/post")
 def post():
-    auth_user = get_auth_user_from_session()
-    # Give a 401 unauthorized error if not signed in
-    if not auth_user:
-        abort(401)
+    auth_user = require_auth_user()
 
     return render_template("post.html", auth_user=auth_user)
 
@@ -195,10 +194,7 @@ def api_logout():
 
 @app.route("/api/post", methods=["POST"])
 def api_post():
-    auth_user = get_auth_user_from_session()
-    # Give a 401 unauthorized error if not signed in
-    if not auth_user:
-        abort(401)
+    auth_user = require_auth_user()
 
     title = request.form["insight-title"]
     body = request.form["insight-body"]
@@ -214,10 +210,7 @@ def api_post():
 
 @app.route("/api/update-bio", methods=["POST"])
 def api_update_bio():
-    auth_user = get_auth_user_from_session()
-    # Give a 401 unauthorized error if not signed in
-    if not auth_user:
-        abort(401)
+    auth_user = require_auth_user()
 
     new_bio = request.form.get("bio")
 
