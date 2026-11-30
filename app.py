@@ -160,14 +160,11 @@ def api_post():
 def api_update_bio():
     auth_user = require_auth_user()
 
-    new_bio = request.form.get("bio")
-
-    if new_bio:
-        auth_user.bio = new_bio
-        db.session.commit()
-        flash("Bio updated successfully", "success")
-    else:
-        flash("Invalid bio data", "error")
+    # An empty value clears the bio
+    new_bio = request.form["bio"] or None
+    auth_user.bio = new_bio
+    db.session.commit()
+    flash("Bio updated successfully", "success")
 
     # Refresh profile page
     return redirect(url_for("profile"))

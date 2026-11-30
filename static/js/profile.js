@@ -22,6 +22,14 @@ document
     setEditingBio(false);
   });
 
+document
+  .getElementById("clear-bio-button")
+  ?.addEventListener("click", function () {
+    if (confirm("Clear your bio? This can't be undone.")) {
+      this.closest("form").submit();
+    }
+  });
+
 // ----- Insight cards -----
 
 // Swap a card between viewing and editing
