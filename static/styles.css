@@ -3,6 +3,7 @@
   --light-text-color: #ebe9ec;
   --dark-text-color: #9b9797; /* Darker version */
   /* Yellow is --bs-warning bootstrap warning color */
+  --link-hover-color: #ffda6a; /* Lighter version of yellow */
   --navbar-footer-height: 70px;
   color-scheme: dark; /* Makes scrollbar dark */
 }
@@ -25,6 +26,10 @@ textarea {
 
 a {
   color: var(--bs-warning);
+}
+
+a:hover {
+  color: var(--link-hover-color);
 }
 
 nav {
