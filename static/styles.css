@@ -15,7 +15,7 @@ body {
   font-family: 'Nunito', Helvetica, sans-serif;
   background: var(--page-bg-color);
   color: var(--light-text-color);
-  height: 100%;
+  min-height: 100%; /* Must grow with content so the sticky navbar stays stuck */
   margin: 0;
 }
 
