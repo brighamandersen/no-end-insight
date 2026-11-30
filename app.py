@@ -34,6 +34,11 @@ class Insight(db.Model):
     date = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     author_id = db.Column(db.Integer, db.ForeignKey("user.id"))
 
+
+# Create any missing tables (existing tables and their data are left alone)
+with app.app_context():
+    db.create_all()
+
 # Utils
 
 def get_auth_user_from_session():
