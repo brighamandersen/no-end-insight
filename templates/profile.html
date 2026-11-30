@@ -1,21 +1,4 @@
-{% extends "layout.html" %} {% block nav_items %}
-<a class="nav-link px-1 mx-2" href="{{ url_for('index') }}">
-  <i class="bi bi-house me-1"></i>
-  <span>Feed</span>
-</a>
-<a class="nav-link px-1 mx-2" href="{{ url_for('post') }}">
-  <i class="bi bi-plus me-1"></i>
-  <span>Post</span>
-</a>
-<a class="nav-link px-1 mx-2 {{ 'active' if own_profile else '' }}" href="{{ url_for('profile') }}">
-  <i class="bi bi-person me-1"></i>
-  <span>{{ auth_user.username }}</span>
-</a>
-<a class="nav-link px-1 mx-2" href="{{ url_for('api_logout') }}">
-  <i class="bi bi-box-arrow-right me-1"></i>
-  <span>Log Out</span>
-</a>
-{% endblock %} {% block content %}
+{% extends "layout.html" %} {% block content %}
 <main class="content col-sm-12 col-md-8 mx-auto">
   {% if own_profile %}
   <h1>My Profile ({{ view_user.username }})</h1>
